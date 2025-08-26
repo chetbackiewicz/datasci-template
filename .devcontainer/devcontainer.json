@@ -1,0 +1,52 @@
+{
+  "name": "JupyterLab Dev Container",
+  "build": {
+  "dockerfile": "Dockerfile",
+  "context": ".."
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-azuretools.vscode-docker",
+        "GitHub.copilot",
+        "ms-vscode.extension-test-runner",
+        "vitest.explorer",
+        "ms-vscode.vscode-speech",
+        "Blodwynn.featurehighlight",
+        "bierner.markdown-mermaid",
+        "ms-azuretools.vscode-bicep",
+        "GitHub.vscode-pull-request-github"
+      ],
+      "settings": {
+        "workbench.colorTheme": "Default Dark+",
+        "editor.inlineSuggest.experimentalInlineEditsEnabled": true,
+        "github.copilot.chat.advanced.inlineEdits.enabled": true,
+        "github.copilot.chat.agent.enabled": true,
+        "github.copilot.chat.codesearch.enabled": true,
+        "github.copilot.chat.generateTests.codeLens": true,
+        "chat.agent.enabled": true,
+        "chat.promptFiles": true,
+        "git.enableSmartCommit": true,
+        "github.copilot.chat.search.semanticTextResults": true,
+        "github.copilot.chat.edits.temporalContext.enabled": true,
+        "github.copilot.chat.completionContext.typescript.mode": "on",
+        "github.copilot.chat.languageContext.typescript.enabled": true,
+        "github.copilot.nextEditSuggestions.enabled": true,
+        "github.copilot.chat.editor.temporalContext.enabled": true,
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+  "forwardPorts": [8888],
+  "portsAttributes": {
+    "8888": {
+      "label": "JupyterLab",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/scripts/setup.sh",
+  "postStartCommand": "bash -lc 'if ! pgrep -f \"jupyter[- ]lab\" >/dev/null; then nohup jupyter lab --ip=0.0.0.0 --port=8888 --ServerApp.token= --ServerApp.password= --no-browser >/tmp/jupyter.log 2>&1 & fi'",
+  "remoteUser": "vscode"
+}
